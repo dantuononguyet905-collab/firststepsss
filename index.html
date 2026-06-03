@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приглашение на свадьбу - Аня и Виталик</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Music -->
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        Ваш браузер не поддерживает аудио.
+    </audio>
+    <button id="music-btn" class="music-btn">🎵 Включить музыку</button>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content fade-in">
+            <h1 class="names">Аня & Виталик</h1>
+            <p class="subtitle">Мы женимся!</p>
+            <p class="date-big">15.08.2025</p>
+            <div class="scroll-down">
+                <span>↓</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Invitation Text -->
+    <section id="invitation" class="section">
+        <div class="container fade-in">
+            <h2>Дорогие друзья и родные!</h2>
+            <p>Мы будем очень рады разделить с вами один из самых важных дней в нашей жизни - день нашей свадьбы!</p>
+        </div>
+    </section>
+
+    <!-- Date & Location -->
+    <section id="details" class="section bg-light">
+        <div class="container fade-in">
+            <h2>Где и Когда</h2>
+            <div class="details-grid">
+                <div class="detail-card">
+                    <h3>Дата</h3>
+                    <p class="highlight">15 августа 2025</p>
+                    <p>Пятница</p>
+                </div>
+                <div class="detail-card">
+                    <h3>Место</h3>
+                    <p class="highlight">Ресторан "Сказка"</p>
+                    <p>ул. Лесная, 15</p>
+                </div>
+            </div>
+            <div class="restaurant-image">
+                <img src="images/restaurant.jpg" alt="Фото ресторана" id="restaurant-photo">
+            </div>
+        </div>
+    </section>
+
+    <!-- Day Program -->
+    <section id="program" class="section">
+        <div class="container fade-in">
+            <h2>Программа дня</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="time">15:00</div>
+                    <div class="content">Сбор гостей и фуршет</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time">16:00</div>
+                    <div class="content">Торжественная церемония</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time">17:00</div>
+                    <div class="content">Праздничный банкет</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time">21:00</div>
+                    <div class="content">Свадебный торт</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time">23:00</div>
+                    <div class="content">Окончание вечера</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RSVP Form -->
+    <section id="rsvp" class="section bg-light">
+        <div class="container fade-in">
+            <h2>Анкета гостя</h2>
+            <p>Пожалуйста, подтвердите ваше присутствие до 1 августа 2025 года.</p>
+
+            <form action="https://api.web3forms.com/submit" method="POST" class="rsvp-form" id="rsvpForm">
+                <!-- Replace with your actual Access Key from Web3Forms -->
+                <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+                <input type="hidden" name="subject" value="Новое подтверждение присутствия на свадьбу!">
+                <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+                <div class="form-group">
+                    <label for="name">Ваши имя и фамилия</label>
+                    <input type="text" id="name" name="name" required placeholder="Например: Иван Иванов">
+                </div>
+
+                <div class="form-group">
+                    <label>Сможете ли вы прийти?</label>
+                    <div class="radio-group">
+                        <input type="radio" id="attending-yes" name="attending" value="Да, с удовольствием" required>
+                        <label for="attending-yes">Да, с удовольствием!</label>
+                    </div>
+                    <div class="radio-group">
+                        <input type="radio" id="attending-no" name="attending" value="К сожалению, не смогу">
+                        <label for="attending-no">К сожалению, не смогу</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="food">Предпочтения по еде</label>
+                    <select id="food" name="food">
+                        <option value="Всеядный">Ем всё</option>
+                        <option value="Вегетарианец">Вегетарианец</option>
+                        <option value="Веган">Веган</option>
+                        <option value="Аллергия (указать в комментариях)">Есть аллергия (напишу ниже)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="drinks">Предпочтения по напиткам</label>
+                    <input type="text" id="drinks" name="drinks" placeholder="Вино, шампанское, б/а напитки...">
+                </div>
+
+                <div class="form-group">
+                    <label for="comments">Пожелания или комментарии (необязательно)</label>
+                    <textarea id="comments" name="comments" rows="3" placeholder="Любые пожелания или информация об аллергии"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Отправить ответ</button>
+                <div id="form-result" class="form-result"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>С любовью, Аня и Виталик ❤️</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
